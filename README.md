@@ -58,8 +58,6 @@ Na prática, essa diferença de complexidade influencia a escolha da estrutura. 
  
 Programa em Java que organiza a lista de notas dos alunos de uma turma em ordem crescente, utilizando o algoritmo de ordenação por seleção (**Selection Sort**).
  
-**Executar:** `javac Notas.java` e depois `java Notas`
- 
 ## Funcionamento
  
 1. O programa pede a quantidade de notas e, em seguida, cada nota dos alunos.
@@ -67,72 +65,48 @@ Programa em Java que organiza a lista de notas dos alunos de uma turma em ordem 
 3. O vetor é ordenado em ordem crescente com o Selection Sort.
 4. O programa exibe as notas na ordem digitada e depois a lista ordenada.
  
-O programa também valida as entradas: não aceita quantidade menor ou igual a zero nem valores não numéricos.
+O programa também valida as entradas.
  
 ## Algoritmo: Selection Sort
  
 A cada passagem, o algoritmo procura a menor nota entre as posições ainda não ordenadas e a troca para a posição correta. Isso se repete até o vetor inteiro ficar em ordem crescente.
  
 Exemplo: `[7, 3, 10, 0]` → `[0, 3, 10, 7]` → `[0, 3, 10, 7]` → `[0, 3, 7, 10]`
- 
-Complexidade: O(n²), adequada para uma turma de tamanho comum.
- 
-## Testes
- 
-O código foi testado com uma nota, notas repetidas, entradas inválidas e 1000 notas aleatórias, e a ordenação funcionou corretamente em todos os casos.
- 
+
 # Avaliação Final - Sistema de Empréstimo de Livros
 
-Sistema em Java (`Livros.java`) que permite cadastrar livros, emprestar, devolver e manter os livros organizados por título. Para isso, utiliza uma **Lista** como estrutura de dados e o **Bubble Sort** como algoritmo de ordenação.
+Sistema em Java (`Livros.java`) para uma biblioteca, que permite cadastrar livros, emprestar, devolver e manter os livros organizados por título. Usa uma **Lista** (`ArrayList`) como estrutura de dados e o **Bubble Sort** como algoritmo de ordenação.
 
-## Escolha da estrutura de dados: Lista
+## 1. Escolha da estrutura de dados: Lista
 
-As estruturas de dados servem para organizar as informações dentro de um programa, e escolher a estrutura certa ajuda o sistema a funcionar melhor. Lista, fila e pilha são estruturas lineares, e a diferença entre elas está na forma como os dados entram, saem e são acessados.
+O escolhido foi lista, pois ela permite inserir, remover e acessar dados em qualquer posição, e o tamanho pode crescer.
 
-### Definição e características
+O sistema precisa localizar **qualquer livro** pelo título (para emprestar ou devolver) e acessar os livros por posição para ordená-los. Com fila ou pilha, só seria possível mexer no primeiro ou no último livro, o que não serve para uma biblioteca, onde qualquer livro pode ser emprestado a qualquer momento. A Lista também cresce a cada novo cadastro.
 
-- **Lista:** coleção ordenada em que é possível inserir, remover e acessar dados em qualquer posição. O tamanho pode crescer ou diminuir.
-- **Fila:** segue o princípio FIFO (o primeiro a entrar é o primeiro a sair). Entra no final (enqueue) e sai pelo início (dequeue).
-- **Pilha:** segue o princípio LIFO (o último a entrar é o primeiro a sair). Entra e sai pelo topo (push e pop).
+O sistema usa duas listas: `acervo` (objetos `Livro`, com título, autor, ano e se está disponível) e `historico` (objetos `Registro`, com tipo, título, usuário e data).
 
-### Exemplos de uso
+## 2. Funcionamento do sistema
 
-- **Lista:** lista de compras e cadastro de livros de uma biblioteca.
-- **Fila:** fila de impressão e pedidos de uma lanchonete.
-- **Pilha:** botão de desfazer em editores de texto e histórico de páginas de um navegador.
+O programa mostra um menu e repete até o usuário escolher sair.
 
-### Complexidade
+| Opção | O que faz |
+|---|---|
+| 1 - Cadastrar | Pede título, autor e ano, guarda o livro no `acervo` e reordena a lista. |
+| 2 - Emprestar | Pede título e nome do usuário, marca o livro como emprestado e registra título, usuário e data. |
+| 3 - Devolver | Pede o título, marca o livro como disponível e registra título e data da devolução. |
+| 4 - Disponíveis | Mostra os livros disponíveis em ordem alfabética. |
+| 5 - Emprestados | Mostra os livros emprestados em ordem alfabética. |
+| 6 - Histórico | Mostra todos os empréstimos e devoluções, com datas. |
 
-| Estrutura | Inserção | Remoção | Acesso |
-|---|---|---|---|
-| Lista (array) | O(1) no fim, O(n) no meio | O(1) no fim, O(n) no meio | O(1) por índice |
-| Fila | O(1) no final | O(1) no início | Só o primeiro elemento |
-| Pilha | O(1) no topo | O(1) no topo | Só o elemento do topo |
+A data é obtida automaticamente com `LocalDate.now()`. O sistema também trata erros: título repetido, livro inexistente, livro já emprestado, devolução de livro que não está emprestado, campos vazios e números inválidos.
 
-### Por que a Lista?
+## 3. Algoritmo de ordenação: Bubble Sort
 
-O sistema precisa localizar **qualquer livro** pelo título (para emprestar ou devolver) e acessar os livros por posição para ordená-los. Isso só a Lista permite. A fila e a pilha só dão acesso a uma das pontas, o que não serve para uma biblioteca, onde qualquer livro pode ser emprestado a qualquer momento. A Lista também cresce conforme novos livros são cadastrados.
+O Bubble Sort compara dois títulos vizinhos e os troca de lugar se estiverem fora de ordem. A cada passagem pela lista, o maior título "sobe" para o final. Se uma passagem não faz nenhuma troca, a lista já está ordenada e o algoritmo para.
 
-## Funcionamento do sistema
-
-O sistema usa duas listas: `acervo` (livros) e `historico` (empréstimos e devoluções).
-
-- **Cadastro:** guarda título, autor e ano do livro e reordena o acervo.
-- **Empréstimo:** registra título, nome do usuário e data, e marca o livro como emprestado.
-- **Devolução:** registra título e data, e marca o livro como disponível.
-- **Organização:** lista os livros disponíveis e os emprestados em ordem alfabética de título.
-
-O sistema também trata erros, como título repetido, livro inexistente, livro já emprestado e devolução de livro que não está emprestado.
-
-## Algoritmo de ordenação: Bubble Sort
-
-O Bubble Sort compara dois títulos vizinhos e os troca de lugar se estiverem fora de ordem. A cada passagem pela lista, o maior título "sobe" para o final. O processo se repete até que nenhuma troca seja necessária, e a lista fica em ordem alfabética.
+A comparação usa `compareToIgnoreCase`, então maiúsculas e minúsculas não atrapalham a ordem. O acervo é reordenado a cada cadastro, por isso as listagens de disponíveis e emprestados já saem em ordem alfabética.
 
 Exemplo: `[Zebra, brisa, Algoritmos]` → `[brisa, Algoritmos, Zebra]` → `[Algoritmos, brisa, Zebra]`.
 
-Complexidade: O(n²) no pior caso e O(n) no melhor caso (lista já ordenada). É simples e adequado para um acervo pequeno ou médio.
-
-## Conclusão
-
-Lista, fila e pilha são estruturas lineares com regras diferentes: a lista permite trabalhar em qualquer posição, a fila segue a ordem de chegada (FIFO) e a pilha segue a ordem inversa (LIFO). Nenhuma é melhor que as outras em todos os casos. Para a biblioteca, a Lista foi a mais adequada, pois permite buscar, emprestar, devolver e ordenar qualquer livro, e o Bubble Sort mantém o acervo organizado por título.
+Complexidade: O(n²) no pior caso e O(n) no melhor (lista já ordenada). É adequado para um acervo pequeno ou médio.
 Lista, fila e pilha são estruturas lineares com regras diferentes: a lista permite trabalhar em qualquer posição, a fila segue a ordem de chegada (FIFO) e a pilha segue a ordem inversa (LIFO). Nenhuma é melhor que as outras em todos os casos, e a escolha depende do problema e das operações mais usadas.

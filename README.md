@@ -54,7 +54,7 @@ A **lista** é a mais flexível, mas inserir ou remover no meio de um array exig
 
 Na prática, essa diferença de complexidade influencia a escolha da estrutura. Se o programa precisa consultar dados por posição com frequência, a lista em array é a melhor opção, pois o acesso é imediato, O(1). Se o programa faz muitas inserções e remoções no início, a lista encadeada é mais vantajosa, porque não precisa deslocar elementos, mas a busca fica mais lenta, O(n), já que é preciso percorrer os nós. Quando o sistema precisa atender na ordem de chegada, como nos pedidos de uma lanchonete, a fila resolve com inserção e remoção em O(1). E quando é preciso voltar atrás, como no desfazer de um editor de texto, a pilha resolve com push e pop em O(1). Em estruturas com muitos dados, essas diferenças fazem o programa ficar rápido ou lento.
 
-# Sistema de Empréstimo de Livros
+# Avaliação Final - Sistema de Empréstimo de Livros
 
 Sistema em Java (`Livros.java`) que permite cadastrar livros, emprestar, devolver e manter os livros organizados por título. Para isso, utiliza uma **Lista** como estrutura de dados e o **Bubble Sort** como algoritmo de ordenação.
 
